@@ -11,20 +11,23 @@ const [cars,setCars]=useState([])
 
 useEffect(() => {
 
-fetch("/api/cars")
-  .then(res => res.json())
-  .then(data => {
+const fetchCars = async(city)=>{
 
-    if (Array.isArray(data)) {
-      setCars(data)
-    } else {
-      setCars([])
-    }
+ let url = "/api/cars"
 
-  })
-  .catch(() => setCars([]))
+ if(city){
+  url += "?city="+city
+ }
 
-}, [])
+ const res = await fetch(url)
+ const data = await res.json()
+
+ setCars(data)
+
+}
+fetchCars()
+
+},[])
 
 return(
 

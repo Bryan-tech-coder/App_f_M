@@ -8,11 +8,15 @@ datasource db {
 }
 
 model Car {
- id      Int     @id @default(autoincrement())
- title   String
- price   Int
- link    String  @unique
- isDeal  Boolean @default(false)
+  id        Int      @id @default(autoincrement())
+  title     String
+  price     Int
+  link      String   @unique
+  location  String?
+  city      String?
+  state     String?
+  isDeal    Boolean  @default(false)
+  createdAt DateTime @default(now())
 }
 
 model User {

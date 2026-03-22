@@ -34,15 +34,21 @@ async function scrapeCars(){
 
    if(title && price){
 
-    await prisma.car.upsert({
-    where:{ link },
-    update:{},
-    create:{
-    title,
-    price,
-    link,
-    isDeal:false
-    }
+await prisma.car.upsert({
+ where:{ link },
+
+ update:{},
+
+ create:{
+  title,
+  price,
+  link,
+  location:"New York",
+  city:"newyork",
+  state:"NY",
+  isDeal:false
+ }
+ 
 })
 
     count++

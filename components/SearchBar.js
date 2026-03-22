@@ -1,19 +1,26 @@
-export default function SearchBar(){
+"use client"
+import { useState } from "react"
 
-return(
+export default function SearchBar({onSearch}){
 
-<div style={{textAlign:"center",marginTop:"20px"}}>
+ const [city,setCity] = useState("")
 
-<input
-placeholder="Search car..."
-style={{
-padding:"10px",
-width:"300px"
-}}
-/>
+ return(
 
-</div>
+  <div style={{display:"flex",gap:"10px"}}>
 
-)
+   <input
+    placeholder="City"
+    value={city}
+    onChange={(e)=>setCity(e.target.value)}
+   />
+
+   <button onClick={()=>onSearch(city)}>
+    Search
+   </button>
+
+  </div>
+
+ )
 
 }

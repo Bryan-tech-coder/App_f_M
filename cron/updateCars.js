@@ -1,10 +1,9 @@
-const {exec}=require("child_process")
+const { exec } = require("child_process")
 
 setInterval(()=>{
 
-exec("npm run scrape")
-exec("npm run deals")
+ console.log("Running scrapers...")
 
-console.log("Updating cars...")
+ exec("node scripts/runScrapers.js")
 
-},3600000)
+}, 1000 * 60 * 60)

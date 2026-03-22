@@ -1,28 +1,25 @@
 export default function CarCard({car}){
 
-return(
+ return(
 
-<div style={{
-background:"#1e293b",
-padding:"20px",
-borderRadius:"10px",
-margin:"10px"
-}}>
+  <div className="carCard">
 
-<h3>{car.title}</h3>
+   <h3>{car.title}</h3>
 
-<p>${car.price}</p>
+   <p>${car.price}</p>
 
-{car.isDeal && (
-<p style={{color:"lime"}}>🔥 Mega Deal</p>
-)}
+   {car.isDeal && (
+    <span className="dealBadge">
+     🔥 Good Deal
+    </span>
+   )}
 
-<a href={car.link} target="_blank">
-View Listing
-</a>
+   <a href={car.link} target="_blank">
+    View Listing
+   </a>
 
-</div>
+  </div>
 
-)
+ )
 
 }
